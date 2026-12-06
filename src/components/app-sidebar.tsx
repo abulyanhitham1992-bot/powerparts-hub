@@ -1,8 +1,27 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Bell, Bot, ClipboardList, LayoutDashboard, Link2, Package, Search, ShoppingCart, Users, Zap } from "lucide-react";
 import {
-  Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader,
-  SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar,
+  Bell,
+  Bot,
+  ClipboardList,
+  LayoutDashboard,
+  Link2,
+  Package,
+  Search,
+  ShoppingCart,
+  Users,
+  Zap,
+} from "lucide-react";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { useI18n } from "@/lib/i18n";
 import type { DictKey } from "@/lib/translations";
@@ -32,7 +51,12 @@ export function AppSidebar() {
         <SidebarMenu>
           {items.map((i) => (
             <SidebarMenuItem key={i.url}>
-              <SidebarMenuButton asChild isActive={path === i.url} tooltip={t(i.key)}>
+              <SidebarMenuButton
+                asChild
+                isActive={path === i.url}
+                tooltip={t(i.key)}
+                className="h-auto min-h-9 [&>span:last-child]:whitespace-normal group-data-[collapsible=icon]:h-9"
+              >
                 <Link to={i.url} onClick={() => setOpenMobile(false)}>
                   <i.icon />
                   <span>{t(i.key)}</span>

@@ -30,6 +30,7 @@
  */
 
 @theme inline {
+  --color-overlay: var(--overlay);
   --font-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --color-success: var(--success);
@@ -78,6 +79,7 @@
 }
 
 :root {
+  --overlay: oklch(0.1 0 0);
   --radius: 0.5rem;
   --background: oklch(0.975 0.004 250);
   --foreground: oklch(0.2 0.02 255);
@@ -165,4 +167,11 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
   }
+}
+
+[dir="rtl"] body {
+  font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif;
+}
+* {
+  letter-spacing: 0;
 }

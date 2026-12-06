@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep demo records in the shared InventoryProvider so changes are reflected across pages; replace its boundary with connected data when integrating services.
+- Keep localization and theme preferences in separate providers, persisting only these preferences in browser storage to avoid mixing demo records with real data.
+- Each content section has its own TanStack route with leaf metadata; keep search filters in route search parameters so navigation preserves them.
+- Treat SAP sync and assistant results as explicitly demo-only until real services are connected; never show a successful real connection without verification.

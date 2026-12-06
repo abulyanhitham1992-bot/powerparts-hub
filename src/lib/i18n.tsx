@@ -1,8 +1,14 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { dict, type DictKey } from "./translations";
+import { dict, arabicDataLabels, type DictKey } from "./translations";
 
 export type Lang = "en" | "ar";
-type Ctx = { lang: Lang; dir: "ltr" | "rtl"; t: (k: DictKey) => string; toggleLang: () => void };
+type Ctx = {
+  lang: Lang;
+  dir: "ltr" | "rtl";
+  t: (k: DictKey) => string;
+  dataLabel: (value: string) => string;
+  toggleLang: () => void;
+};
 const I18nContext = createContext<Ctx | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
@@ -19,7 +25,15 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [lang, dir]);
   const t = (k: DictKey) => dict[lang][k] ?? k;
   return (
-    <I18nContext.Provider value={{ lang, dir, t, toggleLang: () => setLang((l) => (l === "en" ? "ar" : "en")) }}>
+    <I18nContext.Provider
+      value={{
+        lang,
+        dir,
+        t,
+        dataLabel: (value) => (lang === "ar" ? (arabicDataLabels[value] ?? value) : value),
+        toggleLang: () => setLang((l) => (l === "en" ? "ar" : "en")),
+      }}
+    >
       {children}
     </I18nContext.Provider>
   );
