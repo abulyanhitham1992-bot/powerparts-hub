@@ -10,6 +10,8 @@ export type Part = {
   minQty: number;
   location: string;
   tags: string[];
+  sapNo?: string;
+  unitPriceUsd?: number;
 };
 export type Indent = {
   id: string;
@@ -45,6 +47,54 @@ export type AppUser = {
 };
 
 export const parts: Part[] = [
+  {
+    id: "11",
+    code: "SNS-PT100",
+    nameEn: "PT100 temperature sensor",
+    nameAr: "حساس حرارة PT100",
+    category: "Sensors",
+    manufacturer: "Endress+Hauser",
+    qty: 4,
+    minQty: 6,
+    location: "F-01-01",
+    tags: ["sensor", "temperature", "حساس"],
+  },
+  {
+    id: "12",
+    code: "SW-LIM-XCK",
+    nameEn: "Limit switch XCK",
+    nameAr: "مفتاح نهاية شوط XCK",
+    category: "Switches",
+    manufacturer: "Schneider",
+    qty: 30,
+    minQty: 8,
+    location: "F-02-01",
+    tags: ["switch", "مفتاح"],
+  },
+  {
+    id: "13",
+    code: "VLV-SOL-24",
+    nameEn: "Solenoid valve 24VDC",
+    nameAr: "صمام كهربائي 24 فولت",
+    category: "Valves",
+    manufacturer: "ASCO",
+    qty: 0,
+    minQty: 3,
+    location: "F-03-02",
+    tags: ["valve", "solenoid", "صمام"],
+  },
+  {
+    id: "14",
+    code: "MOD-DI-16",
+    nameEn: "Digital input module 16ch",
+    nameAr: "موديول إدخال رقمي 16 قناة",
+    category: "Modules",
+    manufacturer: "Siemens",
+    qty: 6,
+    minQty: 2,
+    location: "D-02-05",
+    tags: ["module", "plc", "موديول"],
+  },
   {
     id: "1",
     code: "MCB-C63-3P",
@@ -328,3 +378,84 @@ export function smartSearch(query: string, list: Part[] = parts) {
     .filter((r) => r.score > 0)
     .sort((a, b) => b.score - a.score);
 }
+
+const prices: Record<string, number> = {
+  Breakers: 85,
+  Contactors: 60,
+  Relays: 45,
+  Cables: 9,
+  Drives: 1450,
+  Fuses: 12,
+  Automation: 980,
+  Lighting: 70,
+  Accessories: 3,
+  Sensors: 120,
+  Switches: 40,
+  Valves: 210,
+  Modules: 520,
+};
+export const sapNumber = (p: Part) =>
+  p.sapNo ??
+  `10${(4000000 + Number.parseInt(p.id.replace(/\D/g, "").slice(0, 6) || "0", 10)).toString()}`;
+export const unitPrice = (p: Part) => p.unitPriceUsd ?? prices[p.category] ?? 25;
+export const inventoryValueUsd = (list: Part[]) =>
+  list.reduce((sum, p) => sum + p.qty * unitPrice(p), 0);
+
+export const monthlyMovements = [
+  { month: 7, issued: 420, received: 510 },
+  { month: 8, issued: 380, received: 340 },
+  { month: 9, issued: 465, received: 520 },
+  { month: 10, issued: 510, received: 480 },
+  { month: 11, issued: 445, received: 600 },
+  { month: 12, issued: 300, received: 260 },
+];
+export type Movement = {
+  id: string;
+  type: "issue" | "receipt";
+  code: string;
+  qty: number;
+  at: string;
+  ref: string;
+};
+export const movements: Movement[] = [
+  {
+    id: "m1",
+    type: "issue",
+    code: "MCB-C63-3P",
+    qty: 6,
+    at: "2026-12-06T07:20:00",
+    ref: "IND-2026-0412",
+  },
+  {
+    id: "m2",
+    type: "receipt",
+    code: "CBL-4X16-CU",
+    qty: 200,
+    at: "2026-12-05T15:05:00",
+    ref: "PR-10045860",
+  },
+  {
+    id: "m3",
+    type: "issue",
+    code: "SNS-PT100",
+    qty: 2,
+    at: "2026-12-05T11:40:00",
+    ref: "SP-2026-0098",
+  },
+  {
+    id: "m4",
+    type: "receipt",
+    code: "SW-LIM-XCK",
+    qty: 20,
+    at: "2026-12-04T13:15:00",
+    ref: "PR-10045822",
+  },
+  {
+    id: "m5",
+    type: "issue",
+    code: "FUSE-NH00-100",
+    qty: 12,
+    at: "2026-12-04T09:00:00",
+    ref: "IND-2026-0411",
+  },
+];
