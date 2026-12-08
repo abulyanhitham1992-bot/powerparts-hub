@@ -16,6 +16,7 @@ import { I18nProvider } from "../lib/i18n";
 import { ThemeProvider } from "../lib/theme";
 import { InventoryProvider } from "../lib/inventory-state";
 import { AppShell } from "../components/app-shell";
+import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -146,6 +147,7 @@ function RootComponent() {
           <InventoryProvider>
             <AppShell>
               <Outlet />
+              <Toaster position="top-center" />
             </AppShell>
           </InventoryProvider>
         </I18nProvider>

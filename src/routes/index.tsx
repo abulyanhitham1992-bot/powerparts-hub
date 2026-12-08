@@ -263,7 +263,7 @@ function Dashboard() {
             <CardTitle className="text-base">{t("needsReorder")}</CardTitle>
             <Link
               to="/parts"
-              search={{ q: "", cat: "" }}
+              search={{ q: "", view: "list" }}
               className="text-xs text-primary hover:underline"
             >
               {t("viewAll")}

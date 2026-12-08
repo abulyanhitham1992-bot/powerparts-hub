@@ -12,7 +12,10 @@ export type Part = {
   tags: string[];
   sapNo?: string;
   unitPriceUsd?: number;
+  criticality?: Criticality;
+  image?: string;
 };
+export type Criticality = "critical" | "important" | "normal";
 export type Indent = {
   id: string;
   no: string;
@@ -459,3 +462,6 @@ export const movements: Movement[] = [
     ref: "IND-2026-0411",
   },
 ];
+
+export const criticalityOf = (p: Part): Criticality =>
+  p.criticality ?? (p.qty <= p.minQty ? "important" : "normal");
