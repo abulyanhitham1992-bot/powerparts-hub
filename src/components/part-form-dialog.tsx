@@ -17,10 +17,10 @@ export const readImage = (file: File) =>
     r.readAsDataURL(file);
   });
 
-type Form = { nameEn: string; nameAr: string; sapNo: string; code: string; qty: string; criticality: Criticality; price: string; location: string; image?: string };
+type Form = { nameEn: string; nameAr: string; sapNo: string; code: string; qty: string; criticality: Criticality; price: string; location: string; image?: string | undefined };
 const empty: Form = { nameEn: "", nameAr: "", sapNo: "", code: "", qty: "", criticality: "normal", price: "", location: "" };
 
-export function PartFormDialog({ open, onOpenChange, part, onSave }: { open: boolean; onOpenChange: (o: boolean) => void; part?: Part; onSave: (p: Partial<Part>) => void }) {
+export function PartFormDialog({ open, onOpenChange, part, onSave }: { open: boolean; onOpenChange: (o: boolean) => void; part?: Part | undefined; onSave: (p: Partial<Part>) => void }) {
   const { t, dir } = useI18n();
   const [f, setF] = useState<Form>(empty);
   useEffect(() => {
@@ -30,7 +30,7 @@ export function PartFormDialog({ open, onOpenChange, part, onSave }: { open: boo
   const set = (k: keyof Form, v: string) => setF((p) => ({ ...p, [k]: v }));
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    onSave({ nameEn: f.nameEn.trim(), nameAr: f.nameAr.trim(), sapNo: f.sapNo.trim(), code: f.code.trim(), qty: Math.max(0, Number(f.qty) || 0), criticality: f.criticality, unitPriceUsd: f.price ? Number(f.price) : undefined, location: f.location.trim(), image: f.image });
+    onSave({ nameEn: f.nameEn.trim(), nameAr: f.nameAr.trim(), sapNo: f.sapNo.trim(), code: f.code.trim(), qty: Math.max(0, Number(f.qty) || 0), criticality: f.criticality, location: f.location.trim(), ...(f.price ? { unitPriceUsd: Number(f.price) } : {}), ...(f.image ? { image: f.image } : {}) });
     onOpenChange(false);
   };
   const text = (k: keyof Form, label: Parameters<typeof t>[0], type = "text") => (

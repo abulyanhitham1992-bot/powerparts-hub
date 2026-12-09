@@ -34,3 +34,5 @@ use the editor.
 - Keep localization and theme preferences in separate providers, persisting only these preferences in browser storage to avoid mixing demo records with real data.
 - Each content section has its own TanStack route with leaf metadata; keep search filters in route search parameters so navigation preserves them.
 - Treat SAP sync and assistant results as explicitly demo-only until real services are connected; never show a successful real connection without verification.
+- Excel import/export uses SheetJS (xlsx, CDN tarball) loaded via dynamic import in the browser; why: avoids vulnerable npm build and keeps it out of SSR.
+- Parts import/image-matching rules live in src/lib/parts-io.ts with tests; why: pure, testable contract for later backend wiring.

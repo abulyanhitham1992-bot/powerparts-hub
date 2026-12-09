@@ -10,10 +10,10 @@ export type Part = {
   minQty: number;
   location: string;
   tags: string[];
-  sapNo?: string;
-  unitPriceUsd?: number;
+  sapNo?: string | undefined;
+  unitPriceUsd?: number | undefined;
   criticality?: Criticality;
-  image?: string;
+  image?: string | undefined;
 };
 export type Criticality = "critical" | "important" | "normal";
 export type Indent = {
