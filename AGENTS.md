@@ -36,3 +36,5 @@ use the editor.
 - Treat SAP sync and assistant results as explicitly demo-only until real services are connected; never show a successful real connection without verification.
 - Excel import/export uses SheetJS (xlsx, CDN tarball) loaded via dynamic import in the browser; why: avoids vulnerable npm build and keeps it out of SSR.
 - Parts import/image-matching rules live in src/lib/parts-io.ts with tests; why: pure, testable contract for later backend wiring.
+- Search photo analysis uses bounded catalog data and direct visual/label inspection in a server function; never invent catalog IDs or claim calibrated confidence, because catalog photos may be missing.
+- Camera streams belong to the camera control and stop on capture, close and unmount; native device capture remains available when live camera access fails.
